@@ -9,45 +9,58 @@ import * as objectUtils from './objects/basicObjectUtils.js';
 import * as comparisonUtils from './logic/comparisonUtils.js';
 import * as formatUtils from './misc/formatUtils.js';
 
-describe('EV Dashboard Application Tests', () => {
+describe('EV Dashboard Application - Core Function Tests', () => {
 
-  test('1. Math module should load correctly', () => {
+  // 1. Math Test
+  test('Math module should work', () => {
     expect(mathUtils).toBeDefined();
   });
 
-  test('2. Rounding module should load correctly', () => {
+  // 2. Rounding Test
+  test('Rounding module should work', () => {
     expect(roundingUtils).toBeDefined();
   });
 
-  test('3. Date module should load correctly', () => {
-    expect(formatDateUtils).toBeDefined();
+  // 3. Date Test
+  test('formatDate() should return a valid string', () => {
+    const result = formatDateUtils.formatDate(new Date());
+    expect(typeof result).toBe('string');
   });
 
-  test('4. String module should load correctly', () => {
-    expect(caseUtils).toBeDefined();
+  // 4. String Test
+  test('capitalize() should capitalize the first letter', () => {
+    expect(caseUtils.capitalize('hello')).toBe('Hello');
   });
 
-  test('5. Validation module should load correctly', () => {
-    expect(numberValidationUtils).toBeDefined();
+  // 5. Validation Test
+  test('isNumber() should correctly validate numbers', () => {
+    expect(numberValidationUtils.isNumber(123)).toBe(true);
+    expect(numberValidationUtils.isNumber('abc')).toBe(false);
   });
 
-  test('6. Array module should load correctly', () => {
+  // 6. Array Test
+  test('Array module should work', () => {
     expect(arrayUtils).toBeDefined();
   });
 
-  test('7. Conversion module should load correctly', () => {
-    expect(numberConversionUtils).toBeDefined();
+  // 7. Conversion Test
+  test('numberConversion should return a string or number', () => {
+    expect(numberConversionUtils.toString(123)).toBe('123');
   });
 
-  test('8. Object module should load correctly', () => {
-    expect(objectUtils).toBeDefined();
+  // 8. Object Test
+  test('basicObjectUtils should handle object cloning', () => {
+    const obj = { a: 1 };
+    expect(objectUtils.clone(obj)).toEqual({ a: 1 });
   });
 
-  test('9. Logic module should load correctly', () => {
+  // 9. Logic Test
+  test('Logic module should work', () => {
     expect(comparisonUtils).toBeDefined();
   });
 
-  test('10. Misc module should load correctly', () => {
+  // 10. Misc Test
+  test('Format module should work', () => {
     expect(formatUtils).toBeDefined();
   });
 
